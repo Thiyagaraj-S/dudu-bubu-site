@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Love Story ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- PAGE 1: WELCOME -->
+
+    <section class="page active" id="welcome">
+        <div class="content">
+
+            <span class="small-tag">A little surprise for someone special</span>
+
+            <img src="images/bubu-welcome.gif"
+                 class="bubu-gif"
+                 alt="Bubu and Dudu">
+
+            <h1>Hey, Dear Meow! 🐱</h1>
+
+            <h2>Welcome to our little world ❤️</h2>
+
+            <p>
+                I made something special for you.
+                It's filled with our love, memories,
+                little apologies and a promise for our future.
+            </p>
+
+            <p class="cute-line">
+                Ready to open your little surprise, my Meow? 🥺
+            </p>
+
+            <button onclick="showPage('sorry')">
+                Open My Surprise 💌
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 2: APOLOGY -->
+
+    <section class="page" id="sorry">
+        <div class="content">
+
+            <img src="images/bubu-sorry.gif"
+                 class="bubu-gif"
+                 alt="Bubu saying sorry">
+
+            <h1>I'm Sorry, My Kundoos 🥺</h1>
+
+            <h2>From the bottom of my heart ❤️</h2>
+
+            <p>
+                I know we have had some bad days,
+                little fights and moments when I may have hurt you.
+            </p>
+
+            <p>
+                Sometimes I may not express myself properly.
+                Sometimes my words or actions may make you feel sad.
+                But I never want you to feel that your feelings
+                don't matter to me.
+            </p>
+
+            <p>
+                I'm sorry for every moment I made you upset.
+                I cannot change yesterday, but I can learn from it
+                and become better for us.
+            </p>
+
+            <h2>Please forgive your Pupu. 💗</h2>
+
+            <button onclick="startForgiveness()">
+                One More Little Surprise →
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 3: FORGIVENESS -->
+
+    <section class="page" id="forgive">
+        <div class="content">
+
+            <img src="images/bubu-hug.gif"
+                 class="bubu-gif"
+                 alt="Bubu and Dudu hugging">
+
+            <h1>Can You Forgive Me? 🥹</h1>
+
+            <p>
+                Every click is one little step towards
+                making things better between us.
+            </p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <h2 id="percentage">0%</h2>
+
+            <p id="loveMessage">
+                Waiting for your little forgiveness... ❤️
+            </p>
+
+            <button id="forgiveButton" onclick="increaseLove()">
+                Forgive Your pupu 💕
+            </button>
+
+            <div id="forgiveComplete" class="hidden">
+                <h2>Yayyyy! 🥹❤️</h2>
+                <p>One big hug for my Pupu!</p>
+
+                <button onclick="showPage('together')">
+                    Continue Our Story →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 4: TOGETHER FOREVER -->
+
+    <section class="page" id="together">
+        <div class="content">
+
+            <img src="images/hii.gif"
+                 class="bubu-gif"
+                 alt="Bubu and Dudu together">
+
+            <h1>I'm Always With You ❤️</h1>
+
+            <p>
+                I know you have faced many difficult moments.
+                I know there are times when life and family
+                situations haven't been easy for you.
+            </p>
+
+            <p>
+                I see how much you try, how much you care
+                and how strongly you stand for the people
+                and relationship that matter to you.
+            </p>
+
+            <p>
+                I may not be able to solve every problem,
+                but I want to be someone you can talk to,
+                someone who listens without judging,
+                and someone who stands beside you.
+            </p>
+
+            <p>
+                You don't have to pretend to be strong
+                all the time. Even on your difficult days,
+                you deserve love, patience and understanding.
+            </p>
+
+            <h2>It's not just you and me today.</h2>
+            <h2>It's us, choosing each other every day. 💞</h2>
+
+            <button onclick="showPage('memory1')">
+                Let's Remember Our Memories 📸
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 5: MEMORIES CHAPTER 1 -->
+
+    <section class="page" id="memory1">
+        <div class="content memory-content">
+
+            <span class="small-tag">Chapter 01</span>
+
+            <h1>Our Beautiful Memories 📸</h1>
+
+            <p>Every picture holds a little piece of my heart.</p>
+
+            <div class="gallery" id="gallery1"></div>
+
+            <p class="cute-line">
+                These moments will always be special to me. ❤️
+            </p>
+
+            <div class="navigation">
+                <button class="secondary-btn" onclick="showPage('together')">
+                    ← Previous
+                </button>
+
+                <button onclick="showPage('memory2')">
+                    More Memories →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 6: MEMORIES CHAPTER 2 -->
+
+    <section class="page" id="memory2">
+        <div class="content memory-content">
+
+            <span class="small-tag">Chapter 02</span>
+
+            <h1>Little Moments, Big Love 🥹</h1>
+
+            <p>
+                Some memories are small, but their place
+                in my heart is huge.
+            </p>
+
+            <div class="gallery" id="gallery2"></div>
+
+            <p class="cute-line">
+                I wish I could relive every beautiful moment. 💗
+            </p>
+
+            <div class="navigation">
+                <button class="secondary-btn" onclick="showPage('memory1')">
+                    ← Previous
+                </button>
+
+                <button onclick="showPage('memory3')">
+                    Next Memories →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 7: MEMORIES CHAPTER 3 -->
+
+    <section class="page" id="memory3">
+        <div class="content memory-content">
+
+            <span class="small-tag">Chapter 03</span>
+
+            <h1>Our Story Is Still Growing 💞</h1>
+
+            <p>
+                These are some of my favourite moments.
+                And there are so many more memories waiting for us.
+            </p>
+
+            <div class="gallery" id="gallery3"></div>
+
+            <p class="cute-line">
+                One day, we'll look back and smile at all of this. ❤️
+            </p>
+
+            <div class="navigation">
+                <button class="secondary-btn" onclick="showPage('memory2')">
+                    ← Previous
+                </button>
+
+                <button onclick="showPage('newyear')">
+                    One Last Surprise 🎁
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PAGE 8: NEW YEAR SURPRISE -->
+
+    <section class="page" id="newyear">
+        <div class="content newyear-content">
+
+            <span class="small-tag">A new chapter for us</span>
+
+            <img src="images/bubu-love.gif"
+                 class="bubu-gif"
+                 alt="Bubu and Dudu in love">
+
+            <h1>Happy New Year 2027! 🎆</h1>
+
+            <h2>My Dear Kunchuuuu ❤️</h2>
+
+            <p>
+                Before our new year begins,
+                I have one final surprise for you.
+            </p>
+
+            <!-- COUNTDOWN -->
+
+            <div class="countdown-box">
+
+                <h2>Our New Year Begins In 💗</h2>
+
+                <div class="countdown">
+
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <small>Days</small>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <small>Hours</small>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <small>Minutes</small>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <small>Seconds</small>
+                    </div>
+
+                </div>
+
+                <h2 id="countdownMessage">
+                    Waiting for our beautiful year... 💕
+                </h2>
+
+            </div>
+
+            <!-- MUSIC -->
+
+            <button id="musicButton" onclick="toggleMusic()">
+                🎵 Play Our Song
+            </button>
+
+            <audio id="backgroundMusic" loop>
+                <source src="audio/our-song.mp3" type="audio/mpeg">
+            </audio>
+
+            <!-- FINAL LOVE LETTER -->
+
+            <div class="newyear-message">
+
+                <h2>365 New Days, One Same Love 💞</h2>
+
+                <p>
+                    I don't know what this new year has planned
+                    for us, but I know one thing:
+                    I want to experience it with you.
+                </p>
+
+                <p>
+                    When you're tired, I'll be your support.
+                    When you're sad, I'll try to bring back your smile.
+                    When life gets difficult, I'll stand beside you.
+                </p>
+
+                <p>
+                    Thank you for being part of my life.
+                    I don't need a perfect love story.
+                    I just want our story, with all its little fights,
+                    silly moments, hugs, smiles and memories.
+                </p>
+
+                <p>
+                    Let's make more memories, understand each other
+                    better, grow together and keep choosing each other.
+                </p>
+
+                <h2>Meow ❤️ Pupu</h2>
+
+                <h1>Forever Together 🥺</h1>
+
+                <p>
+                    My favourite story is the one where we are together.
+                </p>
+
+                <h2>Forever yours, Your piggy. 💗</h2>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <script defer src="script.js"></script>
+
+</body>
+</html>

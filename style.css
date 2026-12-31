@@ -1,0 +1,489 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe1ed, #e9dcff, #fff0f5);
+    color: #70445f;
+    overflow-x: hidden;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter 0.7s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN CONTENT */
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 45px rgba(180, 90, 150, 0.15);
+    animation: contentFloat 4s ease-in-out infinite;
+}
+
+@keyframes contentFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.small-tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: #ffe0ed;
+    color: #d65b91;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* TEXT */
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(27px, 5vw, 40px);
+    color: #e45b99;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #a45ba4;
+    font-size: clamp(19px, 4vw, 24px);
+    margin: 18px 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 15px 0;
+}
+
+.cute-line {
+    color: #d85d9b;
+    font-weight: 700;
+}
+
+/* BUBU DUDU GIF */
+
+.bubu-gif {
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+    animation: gifBounce 2s ease-in-out infinite;
+}
+
+@keyframes gifBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    outline: none;
+    padding: 14px 25px;
+    margin: 12px 5px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ff78ac, #ba8bff);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(210, 100, 160, 0.25);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(210, 100, 160, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.secondary-btn {
+    background: linear-gradient(135deg, #c2a4e9, #e69abd);
+}
+
+/* FORGIVENESS PROGRESS */
+
+.progress-container {
+    width: 100%;
+    height: 18px;
+    background: #f5d9e8;
+    border-radius: 30px;
+    margin: 25px 0 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff78ac, #bb83ff);
+    transition: width 0.6s ease;
+}
+
+#percentage {
+    font-size: 30px;
+    color: #e45b99;
+}
+
+.hidden {
+    display: none;
+}
+
+/* MEMORY GALLERY */
+
+.memory-content {
+    max-width: 1050px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.photo-frame {
+    min-width: 0;
+    padding: 9px 9px 12px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(170, 90, 140, 0.14);
+    transition: 0.3s ease;
+}
+
+.photo-frame:hover {
+    transform: translateY(-6px) rotate(-1deg);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 190px;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo-frame p {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 9px 0 0;
+}
+
+.empty-photo {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #e99bc4;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.empty-photo span {
+    font-size: 40px;
+    color: #e45b99;
+}
+
+.empty-photo p {
+    color: #b75c91;
+}
+
+/* MEMORY NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* NEW YEAR COUNTDOWN */
+
+.newyear-content {
+    max-width: 800px;
+}
+
+.countdown-box {
+    margin: 25px 0;
+    padding: 25px 15px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #fff0f7, #f1e7ff);
+    box-shadow: 0 8px 25px rgba(220, 100, 160, 0.15);
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.time-box {
+    padding: 20px 5px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff83b5, #b58aff);
+    color: white;
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(23px, 5vw, 35px);
+    font-weight: 700;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* MUSIC BUTTON */
+
+#musicButton {
+    margin: 15px auto 25px;
+}
+
+.newyear-message {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.65);
+    line-height: 1.9;
+}
+
+/* FLOATING HEARTS */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: heartFloat 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes heartFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(40deg);
+    }
+}
+
+/* CLICK HEART EFFECT */
+
+.click-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    font-size: 25px;
+    animation: clickHeart 0.9s ease-out forwards;
+}
+
+@keyframes clickHeart {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(0.5);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-90px) scale(1.6);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+    .content {
+        padding: 28px 17px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-frame img {
+        height: 155px;
+    }
+
+    .navigation {
+        justify-content: center;
+    }
+
+    .bubu-gif {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 380px) {
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-frame img {
+        height: 125px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .time-box {
+        padding: 14px 3px;
+    }
+}
+
+
+
+/* Colors */
+/* YELLOW LOVE THEME */
+body {
+    background: linear-gradient(
+        135deg,
+        #fff9db,
+        #fff1b8,
+        #ffe8a3,
+        #fff7d6
+    );
+    background-attachment: fixed;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ffe69a;
+    box-shadow: 0 10px 35px rgba(218, 165, 32, 0.12);
+}
+
+button {
+    background: linear-gradient(135deg, #ffd84d, #ffbd35);
+    color: #654600;
+}
+
+button:hover {
+    box-shadow: 0 6px 20px rgba(218, 165, 32, 0.3);
+}
+
+
+
+/* Image come front view */
+/* PHOTO POPUP */
+.photo-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 35, 10, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    cursor: zoom-out;
+}
+
+.photo-popup img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 5px solid #ffdf70;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(255, 215, 80, 0.4);
+    animation: photoZoom 0.35s ease;
+}
+
+@keyframes photoZoom {
+    from {
+        transform: scale(0.65);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* background */
+
+body {
+    background-image: url("images/yellow-love-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #fff6d8;
+}
+
+.content {
+    background: rgba(255, 253, 242, 0.88);
+    backdrop-filter: blur(3px);
+}
